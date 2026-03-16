@@ -1,35 +1,41 @@
-from langchain_openai import ChatOpenAI
-from state import PRState
-#from langchain_community.chat_models import ChatOllama
-from langchain_ollama import ChatOllama
+# from langchain_openai import ChatOpenAI
+# from state import PRState
+# #from langchain_community.chat_models import ChatOllama
+# from langchain_ollama import ChatOllama
 
-#llm = ChatOpenAI(model="gpt-4o")
-llm = ChatOllama(model="llama3", temperature=0.7) 
+# #llm = ChatOpenAI(model="gpt-4o")
+# #llm = ChatOllama(model="llama3", temperature=0.7) 
+# llm = ChatOpenAI(
+#     model="",
+#     api_key="",
+#     base_url="",
+#     temperature=0.7,
+# )
 
 
-def review_code(state: PRState):
+# def review_code(state: PRState):
 
-    comments = []
+#     comments = []
 
-    for file in state["files"]:
+#     for file in state["files"]:
 
-        prompt = f"""
-        You are a senior software engineer.
+#         prompt = f"""
+#         You are a senior software engineer.
 
-        Review the following code change.
+#         Review the following code change.
 
-        Identify:
-        - Bugs
-        - Security issues
-        - Performance problems
-        - Bad coding practices
+#         Identify:
+#         - Bugs
+#         - Security issues
+#         - Performance problems
+#         - Bad coding practices
 
-        Code:
-        {file}
-        """
+#         Code:
+#         {file}
+#         """
 
-        response = llm.invoke(prompt)
+#         response = llm.invoke(prompt)
 
-        comments.append(response.content)
+#         comments.append(response.content)
 
-    return {"review_comments": comments}
+#     return {"review_comments": comments}
