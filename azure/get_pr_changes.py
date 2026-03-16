@@ -23,9 +23,6 @@ def get_file_content(path):
 
     url = f"https://dev.azure.com/{AZURE_ORG}/{AZURE_PROJECT}/_apis/git/repositories/{AZURE_REPO}/items?path={path}&api-version=7.1-preview.1"
 
-    response = requests.get(
-        url,
-        auth=("", AZURE_DEVOPS_PAT)
-    )
+    response = requests.get(url, auth=("", AZURE_DEVOPS_PAT))
 
     return response.text

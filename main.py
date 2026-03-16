@@ -1,27 +1,29 @@
-# from graph import build_graph
 
-# import warnings
-# warnings.filterwarnings("ignore")
-# graph = build_graph()
-# initial_State = {
-#     "pr_url": "https://patch-diff.githubusercontent.com/raw/langchain-ai/langchain/pull/1.diff"
-# }
-# result = graph.invoke(initial_State)
 
-# print(result["review_comments"])
 from graph import build_graph
-from azure.post_pr_comment import post_comment
+from github.post_pr_comment import post_comment
+from providers.provider_factory import get_provider
 
 graph = build_graph()
 
-pr_id = "123"
-initial_State={
-        "pr_id": pr_id
-    }
-result = graph.invoke(initial_State
-    
-)
-comment = "\n\n".join(result["issues"])
-post_comment(pr_id, comment)
+pr_number = 1
 
-print("Review posted successfully")
+result = graph.invoke({"pr_id": "1", "changes": "", "chunks": [], "review_results": []})
+review_comment = ""
+# review_comment = "\n".join(result["issues"])
+for review in result["review_results"]:
+    review_comment += f"\n### Summary\n{review.summary}\n"
+
+    for issue in review.issues:
+        review_comment += (
+            f"\n**File:** {issue.file}\n"
+            f"**Severity:** {issue.severity}\n"
+            f"**Category:** {issue.category}\n"
+            f"**Issue:** {issue.issue}\n"
+            f"**Recommendation:** {issue.recommendation}\n"
+        )
+
+provider = get_provider()
+provider.post_comment(pr_number, review_comment)
+
+print("PR Review posted successfully")
